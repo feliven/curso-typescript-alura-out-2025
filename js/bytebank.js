@@ -38,9 +38,6 @@ elementoFormulario.addEventListener("submit", (evento) => {
       break;
 
     case "Transferência":
-      saldo -= novaTransacao.valor;
-      break;
-
     case "Pagamento de Boleto":
       saldo -= novaTransacao.valor;
       break;
