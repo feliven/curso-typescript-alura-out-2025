@@ -51,3 +51,5 @@ elementoFormulario.addEventListener("submit", (evento) => {
   const saldoInt = parseInt(saldo);
   elementoSaldo.textContent = "R$ " + saldoInt;
 } */
+
+export {};

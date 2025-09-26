@@ -1,3 +1,5 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
 var saldo = 3000;
 var elementoSaldo = document.querySelector(".saldo-valor .valor");
 elementoSaldo.textContent = "R$ " + saldo;
@@ -35,7 +37,3 @@ elementoFormulario.addEventListener("submit", function (evento) {
     elementoSaldo.textContent = "R$ " + saldo.toFixed(2);
     elementoFormulario.reset();
 });
-/* function atualizarSaldo(saldo) {
-  const saldoInt = parseInt(saldo);
-  elementoSaldo.textContent = "R$ " + saldoInt;
-} */
