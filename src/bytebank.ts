@@ -46,10 +46,3 @@ elementoFormulario.addEventListener("submit", (evento) => {
 
   elementoFormulario.reset();
 });
-
-/* function atualizarSaldo(saldo) {
-  const saldoInt = parseInt(saldo);
-  elementoSaldo.textContent = "R$ " + saldoInt;
-} */
-
-export {};

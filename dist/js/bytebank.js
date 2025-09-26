@@ -1,22 +1,20 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-var saldo = 3000;
-var elementoSaldo = document.querySelector(".saldo-valor .valor");
+let saldo = 3000;
+const elementoSaldo = document.querySelector(".saldo-valor .valor");
 elementoSaldo.textContent = "R$ " + saldo;
-var elementoFormulario = document.querySelector(".block-nova-transacao form");
-elementoFormulario.addEventListener("submit", function (evento) {
+const elementoFormulario = document.querySelector(".block-nova-transacao form");
+elementoFormulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
     if (!elementoFormulario.checkValidity()) {
         alert("Preencha todos os campos");
         return;
     }
-    var elementoTipoTransacao = document.getElementById("tipoTransacao");
-    var elementoValorTransacao = document.getElementById("valor");
-    var elementoDataTransacao = document.getElementById("data");
-    var tipoTransacao = elementoTipoTransacao.value;
-    var valorTransacao = elementoValorTransacao.valueAsNumber;
-    var dataTransacao = new Date(elementoDataTransacao.value);
-    var novaTransacao = {
+    const elementoTipoTransacao = document.getElementById("tipoTransacao");
+    const elementoValorTransacao = document.getElementById("valor");
+    const elementoDataTransacao = document.getElementById("data");
+    const tipoTransacao = elementoTipoTransacao.value;
+    const valorTransacao = elementoValorTransacao.valueAsNumber;
+    const dataTransacao = new Date(elementoDataTransacao.value);
+    const novaTransacao = {
         tipoTransacao: tipoTransacao,
         valor: valorTransacao,
         data: dataTransacao,
