@@ -1,21 +1,24 @@
 import { formatarMoeda, formatarData } from "../utils/formatters.js";
 import FormatoData from "../types/FormatoData.js";
+import Conta from "../types/Conta.js";
 
-export let saldo: number = 3000;
+// let saldo: number = 3000;
 
-export const elementoSaldo = document.querySelector(".saldo-valor .valor") as HTMLElement;
+const elementoSaldo = document.querySelector(".saldo-valor .valor") as HTMLElement;
 const elementoDataAcesso = document.querySelector(".block-saldo time") as HTMLElement;
 
-const dataAcesso: Date = new Date();
-elementoDataAcesso.textContent = formatarData(dataAcesso, FormatoData.DIASEMANA_DIA_MES_ANO);
+elementoDataAcesso.textContent = formatarData(Conta.getDataAcesso(), FormatoData.DIASEMANA_DIA_MES_ANO);
 
-export function getSaldo(): number {
-  return saldo;
+renderizarSaldo();
+
+function renderizarSaldo(): void {
+  elementoSaldo.textContent = formatarMoeda(Conta.getSaldo());
 }
 
-atualizarSaldo(saldo);
+const SaldoComponent = {
+  atualizarSaldo() {
+    renderizarSaldo();
+  },
+};
 
-export function atualizarSaldo(novoSaldo): void {
-  saldo = novoSaldo;
-  elementoSaldo.textContent = formatarMoeda(saldo);
-}
+export default SaldoComponent;

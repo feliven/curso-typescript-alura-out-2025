@@ -1,4 +1,5 @@
-import { atualizarSaldo, getSaldo } from "../components/saldo-component.js";
+import SaldoComponent from "../components/saldo-component.js";
+import Conta from "../types/Conta.js";
 import TipoTransacao from "../types/TipoTransacao.js";
 import Transacao from "../types/Transacao.js";
 
@@ -25,25 +26,11 @@ elementoFormulario.addEventListener("submit", (evento) => {
     data: dataTransacao,
   };
 
-  let saldo = getSaldo();
+  // let saldo = Conta.getSaldo();
 
-  switch (tipoTransacao) {
-    case TipoTransacao.DEPOSITO:
-      saldo += novaTransacao.valor;
-      break;
+  Conta.registrarNovaTransacao(novaTransacao);
 
-    case TipoTransacao.TRANSFERENCIA:
-    case TipoTransacao.PAG_BOLETO:
-      saldo -= novaTransacao.valor;
-      break;
-
-    default:
-      alert("ERRO");
-      break;
-  }
-
-  atualizarSaldo(saldo);
-  // elementoSaldo.textContent = formatarMoeda(saldo);
+  SaldoComponent.atualizarSaldo();
 
   elementoFormulario.reset();
 });
