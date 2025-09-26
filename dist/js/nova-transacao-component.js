@@ -29,6 +29,6 @@ elementoFormulario.addEventListener("submit", (evento) => {
             break;
     }
     console.log(novaTransacao);
-    elementoSaldo.textContent = saldo.toLocaleString("pt-br", { currency: "BRL", style: "currency" });
+    elementoSaldo.textContent = formatarMoeda(saldo);
     elementoFormulario.reset();
 });
