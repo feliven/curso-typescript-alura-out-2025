@@ -17,11 +17,11 @@ elementoFormulario.addEventListener("submit", (evento) => {
         data: dataTransacao,
     };
     switch (tipoTransacao) {
-        case "Depósito":
+        case TipoTransacao.DEPOSITO:
             saldo += novaTransacao.valor;
             break;
-        case "Transferência":
-        case "Pagamento de Boleto":
+        case TipoTransacao.TRANSFERENCIA:
+        case TipoTransacao.PAG_BOLETO:
             saldo -= novaTransacao.valor;
             break;
         default:

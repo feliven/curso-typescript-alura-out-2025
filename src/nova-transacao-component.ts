@@ -11,23 +11,23 @@ elementoFormulario.addEventListener("submit", (evento) => {
   const elementoValorTransacao = document.getElementById("valor") as HTMLInputElement;
   const elementoDataTransacao = document.getElementById("data") as HTMLInputElement;
 
-  const tipoTransacao = elementoTipoTransacao.value;
+  const tipoTransacao: TipoTransacao = elementoTipoTransacao.value as TipoTransacao;
   const valorTransacao: number = elementoValorTransacao.valueAsNumber;
   const dataTransacao: Date = new Date(elementoDataTransacao.value);
 
-  const novaTransacao = {
+  const novaTransacao: Transacao = {
     tipoTransacao: tipoTransacao,
     valor: valorTransacao,
     data: dataTransacao,
   };
 
   switch (tipoTransacao) {
-    case "Depósito":
+    case TipoTransacao.DEPOSITO:
       saldo += novaTransacao.valor;
       break;
 
-    case "Transferência":
-    case "Pagamento de Boleto":
+    case TipoTransacao.TRANSFERENCIA:
+    case TipoTransacao.PAG_BOLETO:
       saldo -= novaTransacao.valor;
       break;
 
