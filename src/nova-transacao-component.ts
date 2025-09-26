@@ -1,8 +1,3 @@
-let saldo: number = 3000;
-
-const elementoSaldo = document.querySelector(".saldo-valor .valor") as HTMLElement;
-
-elementoSaldo.textContent = "R$ " + saldo;
 const elementoFormulario = document.querySelector(".block-nova-transacao form") as HTMLFormElement;
 
 elementoFormulario.addEventListener("submit", (evento) => {
