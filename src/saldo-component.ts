@@ -6,4 +6,4 @@ const elementoDataAcesso = document.querySelector(".block-saldo time") as HTMLEl
 elementoSaldo.textContent = formatarMoeda(saldo);
 
 const dataAcesso: Date = new Date();
-elementoDataAcesso.textContent = formatarData(dataAcesso);
+elementoDataAcesso.textContent = formatarData(dataAcesso, FormatoData.DIASEMANA_DIA_MES_ANO);

@@ -2,11 +2,24 @@ function formatarMoeda(valor: number): string {
   return valor.toLocaleString("pt-br", { currency: "BRL", style: "currency" });
 }
 
-function formatarData(data: Date): string {
-  return data.toLocaleString("pt-br", {
-    weekday: "long",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+function formatarData(data: Date, formato: FormatoData = FormatoData.PADRAO): string {
+  switch (formato) {
+    case FormatoData.DIASEMANA_DIA_MES_ANO:
+      return data.toLocaleString("pt-br", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      });
+
+    case FormatoData.DIA_MES:
+      return data.toLocaleString("pt-br", {
+        day: "2-digit",
+        month: "2-digit",
+      });
+
+    case FormatoData.PADRAO:
+    default:
+      return data.toLocaleString("pt-br");
+  }
 }
