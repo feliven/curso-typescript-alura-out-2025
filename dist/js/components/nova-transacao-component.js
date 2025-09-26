@@ -1,3 +1,5 @@
+import { atualizarSaldo, getSaldo } from "../components/saldo-component.js";
+import TipoTransacao from "../types/TipoTransacao.js";
 const elementoFormulario = document.querySelector(".block-nova-transacao form");
 elementoFormulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
@@ -16,6 +18,7 @@ elementoFormulario.addEventListener("submit", (evento) => {
         valor: valorTransacao,
         data: dataTransacao,
     };
+    let saldo = getSaldo();
     switch (tipoTransacao) {
         case TipoTransacao.DEPOSITO:
             saldo += novaTransacao.valor;
@@ -28,7 +31,7 @@ elementoFormulario.addEventListener("submit", (evento) => {
             alert("ERRO");
             break;
     }
-    console.log(novaTransacao);
-    elementoSaldo.textContent = formatarMoeda(saldo);
+    atualizarSaldo(saldo);
+    // elementoSaldo.textContent = formatarMoeda(saldo);
     elementoFormulario.reset();
 });

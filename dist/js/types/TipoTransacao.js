@@ -4,3 +4,4 @@ var TipoTransacao;
     TipoTransacao["TRANSFERENCIA"] = "Transfer\u00EAncia";
     TipoTransacao["PAG_BOLETO"] = "Pagamento de Boleto";
 })(TipoTransacao || (TipoTransacao = {}));
+export default TipoTransacao;

@@ -3,3 +3,5 @@ enum FormatoData {
   DIASEMANA_DIA_MES_ANO = "DIASEMANA, DD/MM/AAAA",
   DIA_MES = "DD/MM",
 }
+
+export default FormatoData;

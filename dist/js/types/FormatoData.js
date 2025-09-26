@@ -4,3 +4,4 @@ var FormatoData;
     FormatoData["DIASEMANA_DIA_MES_ANO"] = "DIASEMANA, DD/MM/AAAA";
     FormatoData["DIA_MES"] = "DD/MM";
 })(FormatoData || (FormatoData = {}));
+export default FormatoData;

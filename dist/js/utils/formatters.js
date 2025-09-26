@@ -1,7 +1,8 @@
-function formatarMoeda(valor) {
+import FormatoData from "../types/FormatoData.js";
+export function formatarMoeda(valor) {
     return valor.toLocaleString("pt-br", { currency: "BRL", style: "currency" });
 }
-function formatarData(data, formato = FormatoData.PADRAO) {
+export function formatarData(data, formato = FormatoData.PADRAO) {
     switch (formato) {
         case FormatoData.DIASEMANA_DIA_MES_ANO:
             return data.toLocaleString("pt-br", {

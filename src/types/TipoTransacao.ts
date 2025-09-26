@@ -3,3 +3,4 @@ enum TipoTransacao {
   TRANSFERENCIA = "Transferência",
   PAG_BOLETO = "Pagamento de Boleto",
 }
+export default TipoTransacao;
