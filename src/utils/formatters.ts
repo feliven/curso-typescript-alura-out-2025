@@ -20,6 +20,12 @@ export function formatarData(data: Date, formato: FormatoData = FormatoData.PADR
         month: "2-digit",
       });
 
+    case FormatoData.MES_POR_EXTENSO:
+      return data.toLocaleString("pt-br", {
+        month: "long",
+        year: "numeric",
+      });
+
     case FormatoData.PADRAO:
     default:
       return data.toLocaleString("pt-br");

@@ -1,6 +1,9 @@
 import Transacao from "./Transacao.js";
 import TipoTransacao from "./TipoTransacao.js";
 import Extrato from "../types/Extrato.js";
+import GrupoItensExtratoPorMes from "../types/GrupoItensExtratoPorMes.js";
+import FormatoData from "../types/FormatoData.js";
+import { formatarData } from "../utils/formatters.js";
 
 // localStorage.setItem("saldo", JSON.stringify("3000"));
 
@@ -38,6 +41,32 @@ const Conta = {
     return new Date();
   },
 
+  getGruposDeTransacoesPorMes(): GrupoItensExtratoPorMes[] {
+    let itensExtrato = Extrato.getExtrato();
+
+    const gruposDeTransacoesPorMes: GrupoItensExtratoPorMes[] = [];
+
+    const listaItensExtratoPorMes: Transacao[] = structuredClone(itensExtrato);
+
+    const transacoesOrdenadas: Transacao[] = listaItensExtratoPorMes.sort(
+      (t1, t2) => t2.data.getTime() - t1.data.getTime()
+    );
+
+    console.log(transacoesOrdenadas);
+
+    let labelMesAtualTransacoes: string = "";
+
+    for (let transacao of transacoesOrdenadas) {
+      let labelMesItensExtrato: string = formatarData(transacao.data, FormatoData.MES_POR_EXTENSO);
+      if (labelMesAtualTransacoes != labelMesItensExtrato) {
+        labelMesAtualTransacoes = labelMesItensExtrato;
+        gruposDeTransacoesPorMes.push({ label: labelMesItensExtrato, transacoes: [] });
+      }
+      gruposDeTransacoesPorMes.at(-1).transacoes.push(transacao);
+    }
+    return gruposDeTransacoesPorMes;
+  },
+
   registrarNovaTransacao(novaTransacao: Transacao): void {
     switch (novaTransacao.tipoTransacao) {
       case TipoTransacao.DEPOSITO:
@@ -53,7 +82,9 @@ const Conta = {
         throw new Error("ERRO");
     }
 
-    Conta.atualizarSaldo();
+    console.log(this.getGruposDeTransacoesPorMes());
+
+    this.atualizarSaldo();
     Extrato.adicionarTransacaoExtrato(novaTransacao);
   },
 };
