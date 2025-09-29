@@ -22,7 +22,7 @@ elementoFormulario.addEventListener("submit", (evento) => {
         };
         // let saldo = Conta.getSaldo();
         Conta.registrarNovaTransacao(novaTransacao);
-        exibirExtrato();
+        exibirExtrato.exibirExtrato();
         SaldoComponent.atualizarSaldo();
         elementoFormulario.reset();
     }

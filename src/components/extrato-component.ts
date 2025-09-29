@@ -1,70 +1,119 @@
 import Extrato from "../types/Extrato.js";
+import Transacao from "../types/TipoTransacao.js";
 import { formatarMoeda, formatarData } from "../utils/formatters.js";
 import FormatoData from "../types/FormatoData.js";
 import TipoTransacao from "../types/TipoTransacao.js";
+import GrupoItensExtratoPorMes from "../types/GrupoItensExtratoPorMes.js";
 
-function exibirExtrato(): void {
-  let itensExtrato = Extrato.getExtrato();
-  console.log(itensExtrato);
+let itensExtrato = Extrato.getExtrato();
+console.log(itensExtrato);
 
-  /* A estrutura do item do extrato é:
-    <div class="transacao-item">
-    <div class="transacao-info">
-        <span class="tipo">Transferência</span>
-        <strong class="valor">-R$ 36,00</strong>
-    </div>
-    <time class="data">04/09</time>
-    </div>;  */
+const renderizarExtrato = {
+  getGruposDeTransacoesPorMes(): GrupoItensExtratoPorMes[] {
+    const gruposDeTransacoesPorMes: GrupoItensExtratoPorMes[] = [];
 
-  const registroTransacoes = document.querySelector(".registro-transacoes");
-  registroTransacoes.innerHTML = "";
+    const listaItensExtratoPorMes = structuredClone(itensExtrato);
 
-  itensExtrato.forEach((item) => {
-    const itemTransacao = document.createElement("div");
-    itemTransacao.classList.add("transacao-item");
+    const transacoesOrdenadas = listaItensExtratoPorMes.sort((t1, t2) => t2.data.getTime() - t1.data.getTime());
 
-    const infoTransacao = document.createElement("div");
-    infoTransacao.classList.add("transacao-info");
+    let labelMesAtualTransacoes: string = "";
 
-    const tipoTransacao = document.createElement("span");
-    tipoTransacao.classList.add("tipo");
-    tipoTransacao.innerHTML += item.tipoTransacao;
-
-    const valorTransacao = document.createElement("strong");
-    valorTransacao.classList.add("valor");
-
-    switch (item.tipoTransacao) {
-      case TipoTransacao.DEPOSITO:
-        valorTransacao.innerHTML += formatarMoeda(item.valor);
-        break;
-
-      case TipoTransacao.TRANSFERENCIA:
-      case TipoTransacao.PAG_BOLETO:
-        valorTransacao.innerHTML += formatarMoeda(item.valor * -1);
-        break;
-
-      default:
-        break;
+    for (let transacao of transacoesOrdenadas) {
+      let labelMesItensExtrato: string = formatarData(transacao.data, FormatoData.MES_POR_EXTENSO);
+      if (labelMesAtualTransacoes != labelMesItensExtrato) {
+        labelMesAtualTransacoes = labelMesItensExtrato;
+        gruposDeTransacoesPorMes.push({ label: labelMesItensExtrato, transacoes: [] });
+      }
+      gruposDeTransacoesPorMes.at(-1).transacoes.push(transacao);
     }
 
-    const dataTransacao = document.createElement("time");
-    dataTransacao.classList.add("data");
-    dataTransacao.innerHTML += formatarData(item.data, FormatoData.DIA_MES);
+    console.log(transacoesOrdenadas);
 
-    infoTransacao.appendChild(tipoTransacao);
-    infoTransacao.appendChild(valorTransacao);
+    // Extrato.setExtrato();
 
-    itemTransacao.appendChild(infoTransacao);
-    itemTransacao.appendChild(dataTransacao);
+    return gruposDeTransacoesPorMes;
+  },
 
-    console.log(itemTransacao);
+  exibirExtrato(): void {
+    /* A estrutura do item do extrato é:
+    <div class="registro-transacoes">
+        <div class="transacoes-group">
+            <strong class="mes-group">Setembro</strong>
+            <div class="transacao-item">
+                <div class="transacao-info">
+                    <span class="tipo">Transferência</span>
+                    <strong class="valor">-R$ 36,00</strong>
+                </div>
+                <time class="data">04/09</time>   */
 
-    registroTransacoes.appendChild(itemTransacao);
-  });
-}
+    const elementoRegistroTransacoes = document.querySelector(".registro-transacoes");
+
+    let gruposDeTransacoesPorMes: GrupoItensExtratoPorMes[] = this.getGruposDeTransacoesPorMes();
+
+    elementoRegistroTransacoes.innerHTML = "";
+
+    for (let grupoTransacoesNoMes of gruposDeTransacoesPorMes) {
+      const grupoTransacoes = document.createElement("div");
+      grupoTransacoes.classList.add("transacoes-group");
+
+      const grupoMes = document.createElement("strong");
+      grupoMes.classList.add("mes-group");
+      grupoMes.innerHTML = grupoTransacoesNoMes.label;
+
+      grupoTransacoes.appendChild(grupoMes);
+
+      let itemTransacao;
+
+      for (let item of grupoTransacoesNoMes.transacoes) {
+        itemTransacao = document.createElement("div");
+        itemTransacao.classList.add("transacao-item");
+
+        const infoTransacao = document.createElement("div");
+        infoTransacao.classList.add("transacao-info");
+
+        const tipoTransacao = document.createElement("span");
+        tipoTransacao.classList.add("tipo");
+        tipoTransacao.innerHTML += item.tipoTransacao;
+
+        const valorTransacao = document.createElement("strong");
+        valorTransacao.classList.add("valor");
+
+        switch (item.tipoTransacao) {
+          case TipoTransacao.DEPOSITO:
+            valorTransacao.innerHTML += formatarMoeda(item.valor);
+            break;
+
+          case TipoTransacao.TRANSFERENCIA:
+          case TipoTransacao.PAG_BOLETO:
+            valorTransacao.innerHTML += formatarMoeda(item.valor * -1);
+            break;
+
+          default:
+            break;
+        }
+
+        const dataTransacao = document.createElement("time");
+        dataTransacao.classList.add("data");
+        dataTransacao.innerHTML += formatarData(item.data, FormatoData.DIA_MES);
+
+        infoTransacao.appendChild(tipoTransacao);
+        infoTransacao.appendChild(valorTransacao);
+
+        itemTransacao.appendChild(infoTransacao);
+        itemTransacao.appendChild(dataTransacao);
+
+        grupoTransacoes.appendChild(itemTransacao);
+      }
+
+      elementoRegistroTransacoes.appendChild(grupoTransacoes);
+    }
+  },
+};
 
 Extrato.setExtrato();
+renderizarExtrato.getGruposDeTransacoesPorMes();
+renderizarExtrato.exibirExtrato();
 
-exibirExtrato();
+console.log();
 
-export default exibirExtrato;
+export default renderizarExtrato;

@@ -33,7 +33,7 @@ elementoFormulario.addEventListener("submit", (evento) => {
 
     Conta.registrarNovaTransacao(novaTransacao);
 
-    exibirExtrato();
+    exibirExtrato.exibirExtrato();
 
     SaldoComponent.atualizarSaldo();
 
