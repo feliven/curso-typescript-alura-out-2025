@@ -1,4 +1,5 @@
 import TipoTransacao from "./TipoTransacao.js";
+import Extrato from "../types/Extrato.js";
 let saldo = 3000;
 function debitar(valor) {
     if (valor <= 0) {
@@ -36,6 +37,7 @@ const Conta = {
             default:
                 throw new Error("ERRO");
         }
+        Extrato.adicionarTransacaoExtrato(novaTransacao);
     },
 };
 export default Conta;

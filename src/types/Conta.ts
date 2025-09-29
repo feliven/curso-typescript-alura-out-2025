@@ -1,5 +1,6 @@
 import Transacao from "./Transacao.js";
 import TipoTransacao from "./TipoTransacao.js";
+import Extrato from "../types/Extrato.js";
 
 let saldo: number = 3000;
 
@@ -45,6 +46,7 @@ const Conta = {
       default:
         throw new Error("ERRO");
     }
+    Extrato.adicionarTransacaoExtrato(novaTransacao);
   },
 };
 

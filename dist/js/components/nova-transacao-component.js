@@ -1,5 +1,6 @@
 import SaldoComponent from "../components/saldo-component.js";
 import Conta from "../types/Conta.js";
+import exibirExtrato from "./extrato-component.js";
 const elementoFormulario = document.querySelector(".block-nova-transacao form");
 elementoFormulario.addEventListener("submit", (evento) => {
     try {
@@ -21,6 +22,7 @@ elementoFormulario.addEventListener("submit", (evento) => {
         };
         // let saldo = Conta.getSaldo();
         Conta.registrarNovaTransacao(novaTransacao);
+        exibirExtrato();
         SaldoComponent.atualizarSaldo();
         elementoFormulario.reset();
     }
