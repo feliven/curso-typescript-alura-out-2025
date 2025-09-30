@@ -8,7 +8,12 @@ const elementoRegistroTransacoes = document.querySelector(".registro-transacoes"
 const renderizarExtrato = {
     getGruposDeTransacoesPorMes() {
         const gruposDeTransacoesPorMes = [];
-        const listaItensExtratoPorMes = structuredClone(itensExtrato);
+        // const listaItensExtratoPorMes = structuredClone(itensExtrato);
+        // normaliza data para formato Date (está salvando como string ISO 8601 e confundindo JavaScript)
+        const listaItensExtratoPorMes = itensExtrato.map((item) => ({
+            ...item,
+            data: new Date(item.data),
+        }));
         const transacoesOrdenadas = listaItensExtratoPorMes.sort((t1, t2) => t2.data.getTime() - t1.data.getTime());
         let labelMesAtualTransacoes = "";
         transacoesOrdenadas.forEach((transacao) => {
