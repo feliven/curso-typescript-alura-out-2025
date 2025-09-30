@@ -5,4 +5,5 @@ type Transacao = {
   valor: number;
   data: Date;
 };
+
 export default Transacao;

@@ -13,6 +13,7 @@ const Extrato = {
         return itensExtrato;
     },
     setExtrato() {
+        // if (itensExtrato.length === 0) {
         itensExtrato.length = 0;
         const transacao1 = {
             tipoTransacao: TipoTransacao.TRANSFERENCIA,
@@ -34,8 +35,8 @@ const Extrato = {
         this.adicionarTransacaoExtrato(transacao2);
         this.adicionarTransacaoExtrato(transacao3);
         this.adicionarTransacaoExtrato(transacao4);
-        // itensExtrato.push(...novaLista);
         this.atualizarExtrato();
+        // }
     },
 };
 export default Extrato;

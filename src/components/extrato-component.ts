@@ -6,7 +6,6 @@ import TipoTransacao from "../types/TipoTransacao.js";
 import GrupoItensExtratoPorMes from "../types/GrupoItensExtratoPorMes.js";
 
 let itensExtrato = Extrato.getExtrato();
-console.log(itensExtrato);
 
 const renderizarExtrato = {
   getGruposDeTransacoesPorMes(): GrupoItensExtratoPorMes[] {
@@ -18,14 +17,14 @@ const renderizarExtrato = {
 
     let labelMesAtualTransacoes: string = "";
 
-    for (let transacao of transacoesOrdenadas) {
+    transacoesOrdenadas.forEach((transacao) => {
       let labelMesItensExtrato: string = formatarData(transacao.data, FormatoData.MES_POR_EXTENSO);
       if (labelMesAtualTransacoes != labelMesItensExtrato) {
         labelMesAtualTransacoes = labelMesItensExtrato;
         gruposDeTransacoesPorMes.push({ label: labelMesItensExtrato, transacoes: [] });
       }
       gruposDeTransacoesPorMes.at(-1).transacoes.push(transacao);
-    }
+    });
 
     console.log(transacoesOrdenadas);
 
@@ -52,7 +51,7 @@ const renderizarExtrato = {
 
     elementoRegistroTransacoes.innerHTML = "";
 
-    for (let grupoTransacoesNoMes of gruposDeTransacoesPorMes) {
+    gruposDeTransacoesPorMes.forEach((grupoTransacoesNoMes) => {
       const grupoTransacoes = document.createElement("div");
       grupoTransacoes.classList.add("transacoes-group");
 
@@ -64,7 +63,7 @@ const renderizarExtrato = {
 
       let itemTransacao;
 
-      for (let item of grupoTransacoesNoMes.transacoes) {
+      grupoTransacoesNoMes.transacoes.forEach((item) => {
         itemTransacao = document.createElement("div");
         itemTransacao.classList.add("transacao-item");
 
@@ -103,17 +102,15 @@ const renderizarExtrato = {
         itemTransacao.appendChild(dataTransacao);
 
         grupoTransacoes.appendChild(itemTransacao);
-      }
+      });
 
       elementoRegistroTransacoes.appendChild(grupoTransacoes);
-    }
+    });
   },
 };
 
 Extrato.setExtrato();
 renderizarExtrato.getGruposDeTransacoesPorMes();
 renderizarExtrato.exibirExtrato();
-
-console.log();
 
 export default renderizarExtrato;

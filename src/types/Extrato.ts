@@ -19,6 +19,8 @@ const Extrato = {
   },
 
   setExtrato(): void {
+    // if (itensExtrato.length === 0) {
+
     itensExtrato.length = 0;
 
     const transacao1: Transacao = {
@@ -43,8 +45,8 @@ const Extrato = {
     this.adicionarTransacaoExtrato(transacao3);
     this.adicionarTransacaoExtrato(transacao4);
 
-    // itensExtrato.push(...novaLista);
     this.atualizarExtrato();
+    // }
   },
 };
 

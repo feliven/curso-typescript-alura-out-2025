@@ -3,21 +3,20 @@ import { formatarMoeda, formatarData } from "../utils/formatters.js";
 import FormatoData from "../types/FormatoData.js";
 import TipoTransacao from "../types/TipoTransacao.js";
 let itensExtrato = Extrato.getExtrato();
-console.log(itensExtrato);
 const renderizarExtrato = {
     getGruposDeTransacoesPorMes() {
         const gruposDeTransacoesPorMes = [];
         const listaItensExtratoPorMes = structuredClone(itensExtrato);
         const transacoesOrdenadas = listaItensExtratoPorMes.sort((t1, t2) => t2.data.getTime() - t1.data.getTime());
         let labelMesAtualTransacoes = "";
-        for (let transacao of transacoesOrdenadas) {
+        transacoesOrdenadas.forEach((transacao) => {
             let labelMesItensExtrato = formatarData(transacao.data, FormatoData.MES_POR_EXTENSO);
             if (labelMesAtualTransacoes != labelMesItensExtrato) {
                 labelMesAtualTransacoes = labelMesItensExtrato;
                 gruposDeTransacoesPorMes.push({ label: labelMesItensExtrato, transacoes: [] });
             }
             gruposDeTransacoesPorMes.at(-1).transacoes.push(transacao);
-        }
+        });
         console.log(transacoesOrdenadas);
         // Extrato.setExtrato();
         return gruposDeTransacoesPorMes;
@@ -36,7 +35,7 @@ const renderizarExtrato = {
         const elementoRegistroTransacoes = document.querySelector(".registro-transacoes");
         let gruposDeTransacoesPorMes = this.getGruposDeTransacoesPorMes();
         elementoRegistroTransacoes.innerHTML = "";
-        for (let grupoTransacoesNoMes of gruposDeTransacoesPorMes) {
+        gruposDeTransacoesPorMes.forEach((grupoTransacoesNoMes) => {
             const grupoTransacoes = document.createElement("div");
             grupoTransacoes.classList.add("transacoes-group");
             const grupoMes = document.createElement("strong");
@@ -44,7 +43,7 @@ const renderizarExtrato = {
             grupoMes.innerHTML = grupoTransacoesNoMes.label;
             grupoTransacoes.appendChild(grupoMes);
             let itemTransacao;
-            for (let item of grupoTransacoesNoMes.transacoes) {
+            grupoTransacoesNoMes.transacoes.forEach((item) => {
                 itemTransacao = document.createElement("div");
                 itemTransacao.classList.add("transacao-item");
                 const infoTransacao = document.createElement("div");
@@ -73,13 +72,12 @@ const renderizarExtrato = {
                 itemTransacao.appendChild(infoTransacao);
                 itemTransacao.appendChild(dataTransacao);
                 grupoTransacoes.appendChild(itemTransacao);
-            }
+            });
             elementoRegistroTransacoes.appendChild(grupoTransacoes);
-        }
+        });
     },
 };
 Extrato.setExtrato();
 renderizarExtrato.getGruposDeTransacoesPorMes();
 renderizarExtrato.exibirExtrato();
-console.log();
 export default renderizarExtrato;
