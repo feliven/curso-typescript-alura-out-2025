@@ -1,7 +1,15 @@
 import Transacao from "./Transacao.js";
 
-// puxa extrato salvo no localStorage
-let itensExtrato = JSON.parse(localStorage.getItem("itensExtrato")) || [];
+// puxa extrato salvo no localStorage normalizando a data para formato Date
+// caso contrário, ele salva data ISO 8601 como string e confunde JavaScript
+let itensExtrato =
+  JSON.parse(localStorage.getItem("itensExtrato"), (key: string, value: string) => {
+    if (key === "data") {
+      return new Date(value);
+    }
+
+    return value;
+  }) || [];
 
 const Extrato = {
   adicionarTransacaoAoExtrato(transacao: Transacao): void {
