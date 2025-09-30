@@ -20,7 +20,7 @@ elementoFormulario.addEventListener("submit", (evento) => {
 
     const tipoTransacao: TipoTransacao = elementoTipoTransacao.value as TipoTransacao;
     const valorTransacao: number = elementoValorTransacao.valueAsNumber;
-    const dataTransacao: Date = new Date(elementoDataTransacao.value);
+    const dataTransacao: Date = new Date(elementoDataTransacao.value + " 00:00:00");
 
     const novaTransacao: Transacao = {
       tipoTransacao: tipoTransacao,
