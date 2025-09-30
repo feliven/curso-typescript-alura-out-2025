@@ -2,7 +2,9 @@ import Extrato from "../types/Extrato.js";
 import { formatarMoeda, formatarData } from "../utils/formatters.js";
 import FormatoData from "../types/FormatoData.js";
 import TipoTransacao from "../types/TipoTransacao.js";
-let itensExtrato = Extrato.getExtrato();
+Extrato.setExtrato();
+let itensExtrato = Extrato.getExtrato() ?? [];
+const elementoRegistroTransacoes = document.querySelector(".registro-transacoes");
 const renderizarExtrato = {
     getGruposDeTransacoesPorMes() {
         const gruposDeTransacoesPorMes = [];
@@ -32,9 +34,8 @@ const renderizarExtrato = {
                         <strong class="valor">-R$ 36,00</strong>
                     </div>
                     <time class="data">04/09</time>   */
-        const elementoRegistroTransacoes = document.querySelector(".registro-transacoes");
-        let gruposDeTransacoesPorMes = this.getGruposDeTransacoesPorMes();
         elementoRegistroTransacoes.innerHTML = "";
+        let gruposDeTransacoesPorMes = this.getGruposDeTransacoesPorMes();
         gruposDeTransacoesPorMes.forEach((grupoTransacoesNoMes) => {
             const grupoTransacoes = document.createElement("div");
             grupoTransacoes.classList.add("transacoes-group");
@@ -78,6 +79,11 @@ const renderizarExtrato = {
     },
 };
 Extrato.setExtrato();
-renderizarExtrato.getGruposDeTransacoesPorMes();
-renderizarExtrato.exibirExtrato();
+if (itensExtrato.length === 0) {
+    elementoRegistroTransacoes.innerHTML = "Extrato VAZIO";
+}
+else {
+    renderizarExtrato.getGruposDeTransacoesPorMes();
+    renderizarExtrato.exibirExtrato();
+}
 export default renderizarExtrato;

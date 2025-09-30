@@ -1,7 +1,7 @@
 import TipoTransacao from "./TipoTransacao.js";
 import Extrato from "../types/Extrato.js";
 // localStorage.setItem("saldo", JSON.stringify("3000"));
-let saldo = parseFloat(JSON.parse(localStorage.getItem("saldo")));
+let saldo = parseFloat(JSON.parse(localStorage.getItem("saldo"))) || 0;
 function debitar(valor) {
     if (valor <= 0) {
         throw new Error("Valor debitado deve ser MAIOR QUE ZERO");
@@ -10,6 +10,7 @@ function debitar(valor) {
         throw new Error("Valor debitado deve ser MENOR QUE SALDO");
     }
     saldo -= valor;
+    saldo = parseFloat(saldo.toFixed(2));
 }
 function depositar(valor) {
     if (valor <= 0) {
@@ -18,6 +19,7 @@ function depositar(valor) {
     else {
     }
     saldo += valor;
+    saldo = parseFloat(saldo.toFixed(2));
 }
 const Conta = {
     getSaldo() {
@@ -45,4 +47,5 @@ const Conta = {
         Extrato.adicionarTransacaoExtrato(novaTransacao);
     },
 };
+Conta.atualizarSaldo();
 export default Conta;

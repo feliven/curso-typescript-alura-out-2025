@@ -5,7 +5,10 @@ import FormatoData from "../types/FormatoData.js";
 import TipoTransacao from "../types/TipoTransacao.js";
 import GrupoItensExtratoPorMes from "../types/GrupoItensExtratoPorMes.js";
 
-let itensExtrato = Extrato.getExtrato();
+Extrato.setExtrato();
+let itensExtrato = Extrato.getExtrato() ?? [];
+
+const elementoRegistroTransacoes = document.querySelector(".registro-transacoes");
 
 const renderizarExtrato = {
   getGruposDeTransacoesPorMes(): GrupoItensExtratoPorMes[] {
@@ -45,11 +48,9 @@ const renderizarExtrato = {
                 </div>
                 <time class="data">04/09</time>   */
 
-    const elementoRegistroTransacoes = document.querySelector(".registro-transacoes");
+    elementoRegistroTransacoes.innerHTML = "";
 
     let gruposDeTransacoesPorMes: GrupoItensExtratoPorMes[] = this.getGruposDeTransacoesPorMes();
-
-    elementoRegistroTransacoes.innerHTML = "";
 
     gruposDeTransacoesPorMes.forEach((grupoTransacoesNoMes) => {
       const grupoTransacoes = document.createElement("div");
@@ -110,7 +111,12 @@ const renderizarExtrato = {
 };
 
 Extrato.setExtrato();
-renderizarExtrato.getGruposDeTransacoesPorMes();
-renderizarExtrato.exibirExtrato();
+
+if (itensExtrato.length === 0) {
+  elementoRegistroTransacoes.innerHTML = "Extrato VAZIO";
+} else {
+  renderizarExtrato.getGruposDeTransacoesPorMes();
+  renderizarExtrato.exibirExtrato();
+}
 
 export default renderizarExtrato;

@@ -4,7 +4,7 @@ import Extrato from "../types/Extrato.js";
 
 // localStorage.setItem("saldo", JSON.stringify("3000"));
 
-let saldo: number = parseFloat(JSON.parse(localStorage.getItem("saldo")));
+let saldo: number = parseFloat(JSON.parse(localStorage.getItem("saldo"))) || 0;
 
 function debitar(valor: number): void {
   if (valor <= 0) {
@@ -14,6 +14,7 @@ function debitar(valor: number): void {
   }
 
   saldo -= valor;
+  saldo = parseFloat(saldo.toFixed(2));
 }
 
 function depositar(valor: number): void {
@@ -23,6 +24,7 @@ function depositar(valor: number): void {
   }
 
   saldo += valor;
+  saldo = parseFloat(saldo.toFixed(2));
 }
 
 const Conta = {
@@ -57,5 +59,7 @@ const Conta = {
     Extrato.adicionarTransacaoExtrato(novaTransacao);
   },
 };
+
+Conta.atualizarSaldo();
 
 export default Conta;
