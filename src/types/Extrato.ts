@@ -1,11 +1,10 @@
 import Transacao from "./Transacao.js";
-import TipoTransacao from "./TipoTransacao.js";
 
 // puxa extrato salvo no localStorage
 let itensExtrato = JSON.parse(localStorage.getItem("itensExtrato")) || [];
 
 const Extrato = {
-  adicionarTransacaoExtrato(transacao: Transacao): void {
+  adicionarTransacaoAoExtrato(transacao: Transacao): void {
     itensExtrato.push(transacao);
     this.atualizarExtrato();
   },
@@ -19,8 +18,7 @@ const Extrato = {
   },
 
   setExtrato(): void {
-    // if para desativar condição e permitir extrato vazio
-    if (itensExtrato.length < 0) {
+    /* if (itensExtrato.length === 0) {
       const transacao1: Transacao = {
         tipoTransacao: TipoTransacao.TRANSFERENCIA,
         valor: 36,
@@ -38,13 +36,13 @@ const Extrato = {
       };
       const transacao4: Transacao = { tipoTransacao: TipoTransacao.DEPOSITO, valor: 86, data: new Date("Sept 8 2025") };
 
-      this.adicionarTransacaoExtrato(transacao1);
-      this.adicionarTransacaoExtrato(transacao2);
-      this.adicionarTransacaoExtrato(transacao3);
-      this.adicionarTransacaoExtrato(transacao4);
+      this.adicionarTransacaoAoExtrato(transacao1);
+      this.adicionarTransacaoAoExtrato(transacao2);
+      this.adicionarTransacaoAoExtrato(transacao3);
+      this.adicionarTransacaoAoExtrato(transacao4);
 
       this.atualizarExtrato();
-    }
+    } */
   },
 };
 

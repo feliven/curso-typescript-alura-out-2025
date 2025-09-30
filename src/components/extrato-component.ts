@@ -1,9 +1,8 @@
 import Extrato from "../types/Extrato.js";
-import Transacao from "../types/TipoTransacao.js";
-import { formatarMoeda, formatarData } from "../utils/formatters.js";
 import FormatoData from "../types/FormatoData.js";
 import TipoTransacao from "../types/TipoTransacao.js";
 import GrupoItensExtratoPorMes from "../types/GrupoItensExtratoPorMes.js";
+import { formatarMoeda, formatarData } from "../utils/formatters.js";
 
 Extrato.setExtrato();
 let itensExtrato = Extrato.getExtrato() ?? [];
@@ -13,8 +12,6 @@ const elementoRegistroTransacoes = document.querySelector(".registro-transacoes"
 const renderizarExtrato = {
   getGruposDeTransacoesPorMes(): GrupoItensExtratoPorMes[] {
     const gruposDeTransacoesPorMes: GrupoItensExtratoPorMes[] = [];
-
-    // const listaItensExtratoPorMes = structuredClone(itensExtrato);
 
     // normaliza data para formato Date (está salvando como string ISO 8601 e confundindo JavaScript)
     const listaItensExtratoPorMes = itensExtrato.map((item) => ({
@@ -35,14 +32,12 @@ const renderizarExtrato = {
       gruposDeTransacoesPorMes.at(-1).transacoes.push(transacao);
     });
 
-    console.log(transacoesOrdenadas);
-
-    // Extrato.setExtrato();
+    // console.log(transacoesOrdenadas);
 
     return gruposDeTransacoesPorMes;
   },
 
-  exibirExtrato(): void {
+  montarElementoExtrato(): void {
     /* A estrutura do item do extrato é:
     <div class="registro-transacoes">
         <div class="transacoes-group">
@@ -114,15 +109,17 @@ const renderizarExtrato = {
       elementoRegistroTransacoes.appendChild(grupoTransacoes);
     });
   },
+
+  exibirExtrato(): void {
+    if (itensExtrato.length === 0) {
+      elementoRegistroTransacoes.innerHTML = "Extrato VAZIO";
+    } else {
+      this.getGruposDeTransacoesPorMes();
+      this.montarElementoExtrato();
+    }
+  },
 };
 
-Extrato.setExtrato();
-
-if (itensExtrato.length === 0) {
-  elementoRegistroTransacoes.innerHTML = "Extrato VAZIO";
-} else {
-  renderizarExtrato.getGruposDeTransacoesPorMes();
-  renderizarExtrato.exibirExtrato();
-}
+renderizarExtrato.exibirExtrato();
 
 export default renderizarExtrato;

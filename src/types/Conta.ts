@@ -2,8 +2,6 @@ import Transacao from "./Transacao.js";
 import TipoTransacao from "./TipoTransacao.js";
 import Extrato from "../types/Extrato.js";
 
-// localStorage.setItem("saldo", JSON.stringify("3000"));
-
 let saldo: number = parseFloat(JSON.parse(localStorage.getItem("saldo"))) || 0;
 
 function debitar(valor: number): void {
@@ -56,10 +54,8 @@ const Conta = {
     }
 
     this.atualizarSaldo();
-    Extrato.adicionarTransacaoExtrato(novaTransacao);
+    Extrato.adicionarTransacaoAoExtrato(novaTransacao);
   },
 };
-
-Conta.atualizarSaldo();
 
 export default Conta;
